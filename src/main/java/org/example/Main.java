@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.Instant;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         int port = 7000;
@@ -19,6 +17,13 @@ public class Main {
             json.put("status", "ok");
             json.put("timestamp", Instant.now().toString());
             ctx.json(json);
+        });
+        app.post("/echo", ctx -> {
+            ObjectMapper mapper = new ObjectMapper();
+            ObjectNode requestJson = (ObjectNode) mapper.readTree(ctx.body());
+            ObjectNode responseJson = mapper.createObjectNode();
+            responseJson.put("mensagem", requestJson.path("mensagem").asText(""));
+            ctx.json(responseJson);
         });
     }
 }
