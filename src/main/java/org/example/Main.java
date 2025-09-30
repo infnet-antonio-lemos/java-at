@@ -25,5 +25,12 @@ public class Main {
             responseJson.put("mensagem", requestJson.path("mensagem").asText(""));
             ctx.json(responseJson);
         });
+        app.get("/saudacao/{nome}", ctx -> {
+            String nome = ctx.pathParam("nome");
+            ObjectMapper mapper = new ObjectMapper();
+            ObjectNode responseJson = mapper.createObjectNode();
+            responseJson.put("mensagem", "Olá, " + nome + "!");
+            ctx.json(responseJson);
+        });
     }
 }
